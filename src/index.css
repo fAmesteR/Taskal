@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders:wght@600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Taskal "focus as a sport": chalk-light screens by day, stadium night for a run.
+   Values mirror the design canvas (System board). */
+@layer base {
+  :root {
+    --background: 216 17% 94%;          /* chalk #EEF0F3 */
+    --foreground: 229 55% 12%;          /* ink #0E1430 */
+    --card: 0 0% 100%;
+    --card-foreground: 229 55% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 229 55% 12%;
+
+    --primary: 231 100% 59%;            /* cobalt #2D4BFF */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 229 100% 95%;          /* cobalt tint #E3E8FF */
+    --secondary-foreground: 232 74% 47%;/* #1F37D1 */
+    --muted: 220 27% 91%;               /* #E3E7EF */
+    --muted-foreground: 226 14% 41%;    /* #5A6178 */
+    --accent: 18 100% 58%;              /* orange #FF6A2B: runner, streaks */
+    --accent-foreground: 229 55% 12%;
+    --destructive: 4 76% 40%;           /* #B42318 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 87%;              /* #D7DBE3 */
+    --input: 221 20% 81%;               /* #C5CBD8 */
+    --ring: 231 100% 59%;
+    --radius: 1rem;
+
+    --success: 146 83% 26%;             /* #0B7A3B, text-safe on light */
+    --success-foreground: 0 0% 100%;
+    --success-soft: 145 47% 91%;        /* #DDF3E6 */
+    --warning: 38 92% 35%;
+    --warning-foreground: 0 0% 100%;
+    --streak: 18 100% 58%;
+    --streak-ink: 18 89% 32%;           /* #9A3509, orange as text on light */
+    --orange-soft: 19 100% 93%;         /* #FFE7DC */
+    --relegate: 18 86% 38%;             /* #B5400E */
+    --violet: 262 78% 65%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 229 55% 12%;
+    --sidebar-primary: 231 100% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 229 100% 95%;
+    --sidebar-accent-foreground: 232 74% 47%;
+    --sidebar-border: 220 18% 87%;
+    --sidebar-ring: 231 100% 59%;
+  }
+
+  /* Night: the dark theme, and always the run screen (.night). */
+  .dark,
+  .night {
+    --background: 229 55% 10%;          /* #0B1026 */
+    --foreground: 230 100% 98%;         /* #F3F5FF */
+    --card: 229 52% 15%;                /* #121939 */
+    --card-foreground: 230 100% 98%;
+    --popover: 229 52% 15%;
+    --popover-foreground: 230 100% 98%;
+
+    --primary: 231 100% 72%;            /* #6E84FF */
+    --primary-foreground: 229 55% 10%;
+    --secondary: 229 45% 19%;           /* #1B2347 */
+    --secondary-foreground: 231 100% 89%;
+    --muted: 228 41% 20%;               /* #1E2647 */
+    --muted-foreground: 228 29% 69%;    /* #9AA3C7 */
+    --accent: 18 100% 58%;
+    --accent-foreground: 229 55% 10%;
+    --destructive: 0 100% 71%;          /* #FF6B6B */
+    --destructive-foreground: 229 55% 10%;
+
+    --border: 228 41% 20%;
+    --input: 229 40% 28%;               /* #2A3463 */
+    --ring: 19 100% 78%;                /* peach focus ring #FFB28F */
+
+    --success: 147 69% 55%;             /* #3DDC84 */
+    --success-foreground: 229 55% 10%;
+    --success-soft: 147 40% 18%;
+    --warning: 42 100% 62%;             /* #FFC53D */
+    --warning-foreground: 229 55% 10%;
+    --streak-ink: 18 100% 67%;
+    --orange-soft: 18 45% 18%;
+    --relegate: 18 100% 67%;
+
+    --sidebar-background: 229 52% 15%;
+    --sidebar-foreground: 230 100% 98%;
+    --sidebar-primary: 231 100% 72%;
+    --sidebar-primary-foreground: 229 55% 10%;
+    --sidebar-accent: 229 45% 19%;
+    --sidebar-accent-foreground: 231 100% 89%;
+    --sidebar-border: 228 41% 20%;
+    --sidebar-ring: 19 100% 78%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 2px; }
+}
+
+@layer utilities {
+  /* Numerals everywhere are tabular; Big Shoulders is reserved for display numbers. */
+  .font-mono { font-family: 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .font-num { font-family: 'Big Shoulders', 'Archivo', sans-serif; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  /* Legacy surface names, kept so untouched screens (Analytics, About) match the new look. */
+  .glass, .glass-strong, .panel-primary, .panel-accent, .panel-violet, .panel-flat, .surface-elevated {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+  .glow-primary, .glow-accent, .glow-success, .glow-destructive, .glow-violet { box-shadow: none; }
+  .glow-text-primary, .glow-text-accent { text-shadow: none; }
+  .text-gradient, .text-gradient-violet { color: hsl(var(--foreground)); }
+  .lift { transition: transform 0.18s ease; }
+  .lift:hover { transform: translateY(-1px); }
+
+  .shadow-cta { box-shadow: 0 12px 24px -14px hsl(var(--primary) / 0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
